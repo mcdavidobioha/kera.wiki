@@ -49,11 +49,28 @@ kera inspect '<capture-id>'
 | `kera clear --older-than 60` | Prompts before deleting captures older than 60 minutes. Omitting the age selects all captures. |
 | `kera ui` | Opens the [[Local Dashboard]] listener. |
 | `kera mcp --target http://127.0.0.1:3000` | Starts the MCP server over `stdio`. See [[Quickstart and MCP Setup]]. |
+| `kera status` | Lists running Kera instances with their PIDs, proxy, dashboard, and tunnel URLs, and uptime. Add `--json` for structured output. |
+| `kera stop` | Gracefully stops the only running instance. Use `--port`, `--pid`, or `--all` to select a scope. |
 
 `listen --json` and `tui --json` stream one summary per line. `requests --json` emits a single
 array. In the interactive feed, press `r` then `y` to confirm replay of the last failed capture,
 `c` to clear the screen, or `q` to quit. Replaying runs the upstream handler again; edited signed
 webhooks are not re-signed.
+
+## Manage running instances
+
+Use a `kera-terminal` release that lists `status` and `stop` in `kera --help`.
+
+```bash
+kera status
+kera stop --port 4000
+kera stop --all
+```
+
+These commands find instances in the current `KERA_DATA_DIR`. A port can identify either
+the proxy or the dashboard. `stop` waits up to three seconds for graceful shutdown; it
+does not force-kill processes or delete captures. The MCP equivalents are `get_status` and
+`stop_server`; a stop tool call previews by default and requires `confirm: true` to act.
 
 See the [full CLI reference](https://github.com/mcdavidobioha/kera/blob/main/docs/CLI.md)
 and [[Configuration and Flags]].
