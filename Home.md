@@ -19,8 +19,7 @@ External Webhook / HTTP Client
    Local SQLite Store (~/.kera/traffic.db)
               │
               ▼
-   AI Coding Agent over MCP stdio
-   (list, inspect, replay, diff, clear, get tunnel URL)
+   MCP stdio · Terminal CLI · Local Dashboard
 ```
 
 Optional external delivery:
@@ -74,13 +73,13 @@ Kera closes that loop locally:
 
 | Item | Status |
 | :--- | :----- |
-| Package | `kera-mcp@0.3.0` (npm) |
+| Packages | [`kera-mcp`](https://www.npmjs.com/package/kera-mcp) and [`kera-terminal`](https://www.npmjs.com/package/kera-terminal) |
 | Phase 1 | **Complete** (Milestones 0–6) |
 | Phase 1.5 / Milestone 7 | **Complete and shipped**: Quick Tunnel, `get_tunnel_url`, Claude Code plugin |
 | MCP tools | **6**: `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`, `clear_traffic`, `get_tunnel_url` |
-| Tunnel | Off by default; requires `cloudflared` on `PATH` and `--tunnel` / `KERA_TUNNEL=true` |
+| Tunnel | Off by default. See [[Configuration and Flags]] for binary setup and overrides. |
 | Listings | [Glama](https://glama.ai/mcp/servers/mcdavidobioha/kera) and Official MCP Registry `io.github.mcdavidobioha/kera` |
-| Interfaces | MCP `stdio` server (shipped); plugin packaging included |
+| Interfaces | MCP `stdio`, [[Terminal CLI]], and [[Local Dashboard]] |
 | Node.js | `>=20` required; Node 22 recommended |
 | License | MIT |
 | Telemetry | None |
@@ -93,7 +92,8 @@ Kera closes that loop locally:
 
 ## Quick start (30 seconds)
 
-Start your app (for example on `http://127.0.0.1:3000`), then register Kera with your MCP client.
+Start your app on `http://127.0.0.1:3000`, then choose how to run Kera. Run only one capture
+listener on port `4000`.
 
 **Claude Code plugin (Milestone 7, Claude Code v2.1.275+):**
 
@@ -108,16 +108,19 @@ claude mcp add --transport stdio kera -- \
   npx -y kera-mcp --target http://127.0.0.1:3000
 ```
 
-**From a Milestone 7 checkout:**
+**Terminal CLI:**
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm run build
-claude mcp add --transport stdio kera -- \
-  node /absolute/path/to/kera/dist/index.js --target http://127.0.0.1:3000 --tunnel
+npm install -g kera-terminal
+kera listen 3000
 ```
 
-Then send traffic to **`http://127.0.0.1:4000`** instead of port `3000`. Ask your agent:
+**Local dashboard:** with a build that includes dashboard assets, run
+`kera listen 3000 --dashboard` instead and open <http://127.0.0.1:4040>. See [[Local Dashboard]]
+for the current source-build instructions.
+
+Then send traffic to **`http://127.0.0.1:4000`** instead of port `3000`. If you connected Kera
+to your MCP client, ask your agent:
 
 > "List the last failed Stripe webhook, inspect it, and tell me why it returned 500."
 
@@ -130,6 +133,8 @@ Full client setup: [[Quickstart and MCP Setup]].
 | Page | What it covers |
 | :--- | :------------- |
 | [[Quickstart and MCP Setup]] | Claude Code plugin, `claude mcp add`, Cursor, Windsurf, Claude Desktop, Cline, and tunnels. |
+| [[Terminal CLI]] | npm install, capture, terminal live feed, scripting, inspection, and replay. |
+| [[Local Dashboard]] | Browser setup, live filters, redacted inspection, replay, and payload diffs. |
 | [[MCP Tools Reference]] | All six tools, exact input schemas, defaults, output shapes, errors, and prompt examples. |
 | [[Configuration and Flags]] | All CLI flags, `KERA_*` variables, defaults, limits, tunnel constraints, and POSIX permissions. |
 | [[Webhook Providers and Plugins]] | Universal capture, built-in provider labels, the `WebhookProvider` interface, and adding providers. |
@@ -142,7 +147,7 @@ Full client setup: [[Quickstart and MCP Setup]].
 ## Project links
 
 - Repository: <https://github.com/mcdavidobioha/kera>
-- npm: <https://www.npmjs.com/package/kera-mcp>
+- npm: [`kera-mcp`](https://www.npmjs.com/package/kera-mcp) · [`kera-terminal`](https://www.npmjs.com/package/kera-terminal)
 - Glama: <https://glama.ai/mcp/servers/mcdavidobioha/kera>
 - Official MCP Registry: `io.github.mcdavidobioha/kera`
 - Issues: <https://github.com/mcdavidobioha/kera/issues>

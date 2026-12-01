@@ -515,8 +515,8 @@ Tunnel status comes from the live `TunnelProvider` through `KeraService.getTunne
 
 | State | Result |
 | :---- | :----- |
-| Disabled | `enabled: false` with instructions to install `cloudflared` and restart with `--tunnel` / `KERA_TUNNEL=true`. |
-| Starting | `enabled: false`; startup may take up to 30 seconds. Call again shortly. |
+| Disabled | `enabled: false` with instructions to restart with `--tunnel` / `KERA_TUNNEL=true`. |
+| Starting | `enabled: false`; binary setup or edge registration is in progress. Call again shortly. |
 | Active | `enabled: true` with the validated `https://…trycloudflare.com` URL, provider, and redacted target. |
 | Failed | `enabled: false` with a safe diagnostic message. Local capture remains available. |
 
@@ -546,7 +546,7 @@ Disabled:
 {
   "ok": true,
   "enabled": false,
-  "message": "Public tunneling is disabled. Install cloudflared on PATH and restart Kera with --tunnel or KERA_TUNNEL=true to enable it."
+  "message": "Public tunneling is disabled. Restart Kera with --tunnel or KERA_TUNNEL=true to enable it."
 }
 ```
 
@@ -566,15 +566,15 @@ Failed:
 {
   "ok": true,
   "enabled": false,
-  "message": "cloudflared was not found. Install cloudflared, add it to the MCP client PATH, and restart Kera."
+  "message": "Kera could not find or download cloudflared. Check internet access to GitHub and write access to KERA_DATA_DIR, or set KERA_CLOUDFLARED_PATH to an existing executable."
 }
 ```
 
 ### Tunnel requirements and limits
 
-- `cloudflared` must be installed and resolvable on the **MCP client's** `PATH`.
+- Message text varies by version. See [[Configuration and Flags]] for `cloudflared` setup.
 - Kera requires `listenHost` to be the literal **`127.0.0.1`** when tunneling is enabled.
-- Startup waits up to **30 seconds** for a validated URL and the first
+- After binary setup, startup waits up to **30 seconds** for a validated URL and the first
   `Registered tunnel connection` line.
 - Kera launches `cloudflared` with named-tunnel config disabled, `--no-autoupdate`, a loopback-only
   metrics address, and the local `--url http://127.0.0.1:<port>`.

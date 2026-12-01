@@ -1,9 +1,7 @@
 # Architecture and Contributing
 
-Kera is a single TypeScript package with a strict boundary between a reusable **core engine** and
-thin **interface adapters**. Phase 1 ships the MCP `stdio` adapter. Phase 1.5 (Milestone 7) adds an
-opt-in tunnel provider and Claude Code plugin packaging. Later phases add CLI and dashboard
-adapters over the same core.
+Kera is a TypeScript workspace with a reusable **core engine** and thin interface adapters
+for MCP `stdio`, the [[Terminal CLI]], and the [[Local Dashboard]].
 
 ---
 
@@ -11,30 +9,28 @@ adapters over the same core.
 
 | Path | Responsibility |
 | :--- | :------------- |
-| `src/config/` | Parse and validate startup settings, resolve the data directory, reject self-targets, enforce tunnel host rules. |
-| `src/core/` | Proxy, capture, SQLite, replay, redaction, compression, provider detection, tunnel, and application services. |
-| `src/mcp/` | MCP `stdio` adapter: validate tool arguments with Zod, call `KeraService`, format bounded results. |
+| `packages/core/` | Configuration, proxy, capture, SQLite, replay, redaction, compression, providers, and tunnels. |
+| `packages/mcp/` | MCP `stdio` adapter: validate tool arguments with Zod, call `KeraService`, and format bounded results. |
+| `packages/cli/` | Terminal commands, interactive feed, and dashboard startup. |
+| `packages/dashboard/` | Loopback API, live SSE feed, and browser assets bundled with the CLI build. |
 | `tests/unit/` | Pure unit tests for redaction, providers, compression, config, replay guards, diffs, and tunnel parsing. |
 | `tests/integration/` | Proxy/capture, SQLite, replay, service, and spawned MCP `stdio` tests. |
 | `skills/` | Reusable agent skills (`engineering-workflow`, `webhook-debugging`). |
 | `docs/` | Design, architecture, setup, configuration, providers, security, development, publishing, roadmap. |
 
-Phase 1 is intentionally one package. The root `pnpm-workspace.yaml` includes `.` and
-`packages/*` for future workspaces.
-
 ### Core vs. adapter boundary
 
-1. **Core engine (`src/core/`)** owns HTTP proxying, raw byte/header capture, SQLite persistence,
+1. **Core engine (`packages/core/`)** owns HTTP proxying, raw byte/header capture, SQLite persistence,
    replay execution, destination/loop guards, redaction, compression, provider detection, and the
    tunnel provider. It has no knowledge of MCP transport or CLI formatting.
-2. **Application service (`src/core/services/kera-service.ts`)** exposes:
+2. **Application service (`packages/core/src/services/kera-service.ts`)** exposes:
    - `listRequests`
    - `inspectRequest`
    - `replayRequest`
    - `diffPayloads`
    - `clearTraffic`
    - `getTunnelStatus`
-3. **MCP adapter (`src/mcp/`)** validates tool inputs, delegates to `KeraService`, and formats
+3. **MCP adapter (`packages/mcp/`)** validates tool inputs, delegates to `KeraService`, and formats
    structured results. It must not contain SQL, proxy, replay, provider, redaction, or tunnel
    process logic.
 
@@ -350,17 +346,5 @@ Use `templates/PULL_REQUEST_CHECKLIST.md` before submitting.
 
 ---
 
-## Future workspaces
-
-| Phase | Module | Workspace |
-| :---- | :----- | :-------- |
-| 1.5 | `src/core/tunnel/` | Current single package |
-| 2 | `src/core/` | `packages/core/` |
-| 2 | `src/mcp/` | `packages/mcp/` |
-| 2 | `src/cli/` | `packages/cli/` |
-| 3 | `src/dashboard/` | `packages/dashboard/` |
-
-The CLI and dashboard paths are conceptual; their adapters will be created when those phases
-start. Both will reuse core modules rather than duplicating proxy, database, or replay logic.
-
-See [[Roadmap]] and [[Configuration and Flags]].
+See [[Roadmap]], [[Configuration and Flags]], and the
+[repository architecture guide](https://github.com/mcdavidobioha/kera/blob/main/docs/ARCHITECTURE.md).

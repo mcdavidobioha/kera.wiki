@@ -4,8 +4,8 @@ Kera runs as a **local MCP `stdio` process**. Your MCP client launches Kera, Ker
 listener on `127.0.0.1:4000`, and every request sent to that listener is forwarded to your app and
 captured.
 
-Milestone 7 adds an **opt-in Cloudflare Quick Tunnel** for external webhook delivery. Tunneling is
-off by default and requires `cloudflared` on the MCP client's `PATH`.
+For a terminal-only workflow, see [[Terminal CLI]]. To inspect captured traffic in a browser, see
+[[Local Dashboard]]. Tunneling for external webhook delivery is opt-in.
 
 ---
 
@@ -15,8 +15,6 @@ off by default and requires `cloudflared` on the MCP client's `PATH`.
 - **pnpm 10** if building from a checkout. The exact version is pinned in `package.json`.
 - Your local application running on a known URL, for example `http://127.0.0.1:3000`.
 - An MCP-capable client: Claude Code, Cursor, Windsurf, Claude Desktop, or Cline.
-- For tunneling only: [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/)
-  installed and visible on the MCP client's `PATH`.
 
 ### Option A — use the npm release (no checkout)
 
@@ -27,18 +25,16 @@ npx -y kera-mcp --target http://127.0.0.1:3000
 > `kera-mcp@0.3.0` and later on npm include `get_tunnel_url` and `--tunnel`. Call `tools/list` to
 > confirm the tool is present in your client.
 
-### Option B — build from a checkout
+### Option B — use the umbrella CLI
 
 ```bash
-git clone https://github.com/mcdavidobioha/kera.git
-cd kera
-git switch main
-pnpm install --frozen-lockfile
-pnpm run build
+kera mcp --target http://127.0.0.1:3000
 ```
 
-The entrypoint is `dist/index.js`. Replace `/absolute/path/to/kera` in the examples below with your
-checkout path.
+If `mcp` is absent from `kera --help`, use `npx -y kera-mcp` or
+[build from a source checkout](https://github.com/mcdavidobioha/kera/blob/main/docs/DEVELOPMENT.md#run-kera-from-a-source-checkout).
+With a build that supports `kera mcp`, use `"command": "kera"` and
+`"args": ["mcp", "--target", "http://127.0.0.1:3000"]` in any client configuration below.
 
 > Kera must be started **once per capture port**. Do not configure two Kera instances with the same
 > `--port`.
@@ -82,13 +78,6 @@ The plugin bundles the MCP server definition and the webhook debugging skill.
 
 ```bash
 claude mcp add --transport stdio kera -- \
-  node /absolute/path/to/kera/dist/index.js --target http://127.0.0.1:3000
-```
-
-Or with the npm release:
-
-```bash
-claude mcp add --transport stdio kera -- \
   npx -y kera-mcp --target http://127.0.0.1:3000
 ```
 
@@ -96,9 +85,7 @@ With the tunnel:
 
 ```bash
 claude mcp add --transport stdio kera -- \
-  node /absolute/path/to/kera/dist/index.js \
-  --target http://127.0.0.1:3000 \
-  --tunnel
+  npx -y kera-mcp --target http://127.0.0.1:3000 --tunnel
 ```
 
 Use `/mcp` inside Claude Code to confirm the server is connected.
@@ -110,12 +97,8 @@ Use `/mcp` inside Claude Code to confirm the server is connected.
   "mcpServers": {
     "kera": {
       "type": "stdio",
-      "command": "node",
-      "args": [
-        "/absolute/path/to/kera/dist/index.js",
-        "--target",
-        "http://127.0.0.1:3000"
-      ]
+      "command": "npx",
+      "args": ["-y", "kera-mcp", "--target", "http://127.0.0.1:3000"]
     }
   }
 }
@@ -132,8 +115,8 @@ Add the entry to `.cursor/mcp.json` for the project or `~/.cursor/mcp.json` for 
   "mcpServers": {
     "kera": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/kera/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "kera-mcp"],
       "env": {
         "KERA_TARGET_URL": "http://127.0.0.1:3000",
         "KERA_LISTEN_PORT": "4000",
@@ -151,12 +134,8 @@ Use `args` flags instead of `env` if you prefer:
   "mcpServers": {
     "kera": {
       "type": "stdio",
-      "command": "node",
-      "args": [
-        "/absolute/path/to/kera/dist/index.js",
-        "--target",
-        "http://127.0.0.1:3000"
-      ]
+      "command": "npx",
+      "args": ["-y", "kera-mcp", "--target", "http://127.0.0.1:3000"]
     }
   }
 }
@@ -175,12 +154,8 @@ In Cascade's MCP menu, choose **Open MCP config file** and add the entry to
 {
   "mcpServers": {
     "kera": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/kera/dist/index.js",
-        "--target",
-        "http://127.0.0.1:3000"
-      ]
+      "command": "npx",
+      "args": ["-y", "kera-mcp", "--target", "http://127.0.0.1:3000"]
     }
   }
 }
@@ -196,12 +171,8 @@ Edit `claude_desktop_config.json`:
 {
   "mcpServers": {
     "kera": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/kera/dist/index.js",
-        "--target",
-        "http://127.0.0.1:3000"
-      ]
+      "command": "npx",
+      "args": ["-y", "kera-mcp", "--target", "http://127.0.0.1:3000"]
     }
   }
 }
@@ -220,12 +191,8 @@ Open **MCP Servers → Configure → Configure MCP Servers** and add the entry t
 {
   "mcpServers": {
     "kera": {
-      "command": "node",
-      "args": [
-        "/absolute/path/to/kera/dist/index.js",
-        "--target",
-        "http://127.0.0.1:3000"
-      ],
+      "command": "npx",
+      "args": ["-y", "kera-mcp", "--target", "http://127.0.0.1:3000"],
       "disabled": false,
       "autoApprove": []
     }
@@ -240,19 +207,12 @@ should require approval.
 
 ## Receive external webhooks with `--tunnel`
 
-### 1. Install `cloudflared`
-
-Install the Cloudflare Tunnel client and ensure the **MCP client process** can find it on `PATH`.
-Kera launches `cloudflared` itself and does not use a Cloudflare account for a Quick Tunnel.
-
-### 2. Enable tunnel mode
+### 1. Enable tunnel mode
 
 Add `--tunnel` to Kera's arguments:
 
 ```bash
-node /absolute/path/to/kera/dist/index.js \
-  --target http://127.0.0.1:3000 \
-  --tunnel
+npx -y kera-mcp --target http://127.0.0.1:3000 --tunnel
 ```
 
 Or set the environment variable in the MCP client config:
@@ -261,8 +221,8 @@ Or set the environment variable in the MCP client config:
 {
   "mcpServers": {
     "kera": {
-      "command": "node",
-      "args": ["/absolute/path/to/kera/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "kera-mcp"],
       "env": {
         "KERA_TARGET_URL": "http://127.0.0.1:3000",
         "KERA_TUNNEL": "true"
@@ -275,7 +235,11 @@ Or set the environment variable in the MCP client config:
 Tunnel mode requires the listener to stay on the literal address **`127.0.0.1`**. Kera rejects
 `--host localhost`, `::1`, `0.0.0.0`, or any other interface when `--tunnel` is enabled.
 
-### 3. Ask the agent for the URL
+The current source build can download and cache `cloudflared` automatically. Published
+`kera-mcp` versions through `0.3.1` still require a system executable on the MCP client's `PATH`.
+See [[Configuration and Flags]] for binary setup and overrides.
+
+### 2. Ask the agent for the URL
 
 ```text
 Call get_tunnel_url and give me the public URL.
@@ -299,9 +263,9 @@ Append your webhook path, for example:
 https://random-words.trycloudflare.com/webhooks/stripe
 ```
 
-### 4. Understand the lifecycle
+### 3. Understand the lifecycle
 
-- Startup can take up to **30 seconds**. `get_tunnel_url` returns `enabled: false` with a
+- Edge startup can take up to **30 seconds** after the executable is ready. `get_tunnel_url` returns `enabled: false` with a
   "starting" message until the URL is assigned and the first edge connection is registered.
 - The public URL is **random and changes every session**.
 - If `cloudflared` is missing or offline, local capture and all other MCP tools keep working.
@@ -391,8 +355,8 @@ Expected result: a list containing the request's method, path, status, provider 
 | :------ | :---------- |
 | `EADDRINUSE` on startup | Another process owns the port. Stop it or choose another `--port`. |
 | `Kera's target points to its own listener` | `--target` resolves to Kera's own host/port. Change the target or listen port. |
-| Tunnel says `cloudflared was not found` | Install `cloudflared` and put it on the **MCP client's** `PATH`, then restart Kera. |
-| Tunnel says it is starting | Wait and call `get_tunnel_url` again; startup allows up to 30 seconds. |
+| Tunnel cannot find or download `cloudflared` | Check [[Configuration and Flags]] for binary setup for your Kera version. |
+| Tunnel says it is starting | Wait and call `get_tunnel_url` again; a first-use download can add to the edge startup time. |
 | Tunnel failed / offline | Local capture still works. Check internet access and Cloudflare connectivity, then restart. |
 | Tunnel rejected `listenHost` | Use the literal `127.0.0.1`; other bind addresses are not allowed with tunneling. |
 | No captures appear | Traffic was sent to your app's port instead of Kera's `4000`, or the client never started Kera. |

@@ -212,7 +212,7 @@ model substantially.
 
 ### Tunnel process hardening
 
-- `cloudflared` must be installed on the MCP client's `PATH`.
+- See [[Configuration and Flags]] for `cloudflared` setup and overrides.
 - Kera forces the origin to `http://127.0.0.1:<listenPort>`.
 - Named-tunnel configuration is disabled with `--config ''`.
 - `TUNNEL_*`, `CLOUDFLARED_*`, and `NO_TLS_VERIFY` environment variables are filtered from the

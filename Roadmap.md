@@ -37,7 +37,7 @@ and listed in the public MCP directories.
 | Item | Status | Details |
 | :--- | :----- | :------ |
 | Cloudflare Quick Tunnel | ✅ | `--tunnel` flag or `KERA_TUNNEL=true`; off by default |
-| Tunnel lifecycle | ✅ | Requires `cloudflared` on `PATH`; loopback-only listener; 30s startup; edge registration; stderr-only logs |
+| Tunnel lifecycle | ✅ | Loopback-only listener; edge registration; stderr-only logs. See [[Configuration and Flags]] for executable setup. |
 | `get_tunnel_url` | ✅ | Sixth MCP tool; returns active URL or disabled/starting/failed status |
 | Claude Code plugin | ✅ | Marketplace install, bundled MCP launcher, webhook debugging skill |
 | Plugin launcher | ✅ | Runs `npx -y kera-mcp` |
@@ -67,52 +67,20 @@ Call `tools/list` to confirm `get_tunnel_url` is present in your client.
 
 ---
 
-## Phase 2 — Standalone `kera` CLI (planned)
+## Phase 2 — Standalone `kera` CLI (complete)
 
-Expose the same core engine through a terminal interface:
-
-```bash
-kera listen <target-port>
-kera requests
-kera inspect <request-id>
-kera replay <request-id>
-kera clear
-```
-
-Planned capabilities:
-
-- Live terminal request streaming.
-- Terminal UI (TUI) for browsing and inspecting traffic.
-- Human-readable and machine-readable JSON output.
-
-Constraints:
-
-- No separate proxy, database, or replay engine.
-- Reuse Phase 1 core modules.
-- Tunnel support is already delivered in Phase 1.5; the CLI should reuse it rather than inventing
-  another tunnel stack.
-
-Status: **not implemented**.
+`kera-terminal` ships capture, the terminal live feed, inspection, replay, and scripting with
+JSON output. It reuses the same engine and storage as MCP. See [[Terminal CLI]].
 
 ---
 
-## Phase 3 — Companion dashboard and optional relay (planned)
+## Phase 3 — Companion local dashboard (complete)
 
-Add:
+The loopback dashboard provides live filters, redacted request inspection, original and edited
+replay, and JSON payload diffs. It is available from the current source build; see
+[[Local Dashboard]] for npm availability and launch commands.
 
-- A local browser dashboard, initially on a configurable local port, for visual request inspection,
-  JSON diffs, and one-click replay.
-- An optional hosted relay for persistent public webhook URLs.
-
-Explicit non-goals for Phase 1/1.5:
-
-- Cloud accounts.
-- Hosted persistence.
-- Multi-user authentication.
-- A mandatory external service.
-- Telemetry.
-
-Status: **not implemented**.
+A hosted relay for persistent public webhook URLs remains a separate roadmap item.
 
 ---
 
@@ -133,9 +101,9 @@ Status: **not implemented**.
 | Claude Code plugin | ✅ Shipped in `0.3.0` |
 | Glama listing | ✅ Published |
 | Official MCP Registry listing | ✅ Published (`io.github.mcdavidobioha/kera`) |
-| Standalone `kera` CLI / TUI | 🔜 Phase 2 |
-| Local dashboard | 🔜 Phase 3 |
-| Optional hosted relay | 🔜 Phase 3 |
+| Standalone `kera` CLI / TUI | ✅ Shipped in `kera-terminal` |
+| Local dashboard | ✅ Implemented; see [[Local Dashboard]] |
+| Optional hosted relay | Separate roadmap item |
 
 ---
 

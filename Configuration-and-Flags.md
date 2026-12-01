@@ -9,8 +9,8 @@ precedence over environment variables, which take precedence over defaults.
 - Kera does **not** load `.env` files automatically. Set variables in your shell, process manager, or
   MCP client `env` block.
 
-> **Milestone 7 adds `--tunnel` / `KERA_TUNNEL`.** A redaction-policy flag and a config-file flag
-> are still not available. See the tunnel section and the later-phases table below.
+The table lists shared settings. See [[Terminal CLI]] for command-specific options
+and [[Local Dashboard]] for browser setup.
 
 ---
 
@@ -22,6 +22,8 @@ precedence over environment variables, which take precedence over defaults.
 | `--host <addr>` | `KERA_LISTEN_HOST` | `127.0.0.1` | Hostname or IP address; IPv6 literals may be bracketed |
 | `--port <number>` | `KERA_LISTEN_PORT` | `4000` | Integer `1`–`65535` |
 | `--tunnel` | `KERA_TUNNEL` | `false` | Boolean flag; env accepts only `true` or `false` |
+| — | `KERA_CLOUDFLARED_PATH` | Auto | Executable override in builds with automatic Cloudflare setup |
+| `--ui-port` | `KERA_UI_PORT` | `4040` | Integer `1`–`65535`; `kera ui` also accepts `--port` |
 | `--data-dir <path>` | `KERA_DATA_DIR` | `~/.kera` | Non-empty directory path; `~/` expands to home |
 | `--max-requests <n>` | `KERA_MAX_STORED_REQUESTS` | `1000` | Positive integer; all retained rows count |
 | `--max-body-bytes <n>` | `KERA_MAX_BODY_BYTES` | `1048576` (1 MiB) | Positive integer; per request or response body |
@@ -107,18 +109,22 @@ listener. Default: **`false` (off)**.
 
 ```bash
 # CLI flag (boolean, no value)
-node dist/index.js --target http://127.0.0.1:3000 --tunnel
+npx -y kera-mcp --target http://127.0.0.1:3000 --tunnel
 
 # Environment
-KERA_TUNNEL=true node dist/index.js --target http://127.0.0.1:3000
+KERA_TUNNEL=true npx -y kera-mcp --target http://127.0.0.1:3000
 
 # Explicitly disabled
-KERA_TUNNEL=false node dist/index.js --target http://127.0.0.1:3000
+KERA_TUNNEL=false npx -y kera-mcp --target http://127.0.0.1:3000
 ```
 
 Rules and behavior:
 
-- Requires a recent **`cloudflared`** binary on the MCP client's `PATH`.
+- The current source build checks `KERA_CLOUDFLARED_PATH`, then system `PATH`, then the
+  included `cloudflared` wrapper. It can download and cache the executable in `KERA_DATA_DIR`.
+  The currently published `kera-mcp@0.3.1` and `kera-terminal@0.1.0` still use a system executable
+  on `PATH`.
+- For `kera listen`, opt in with `--tunnel`; `KERA_TUNNEL` applies to the MCP server.
 - Requires `listenHost` to be exactly **`127.0.0.1`**. `localhost`, `::1`, `0.0.0.0`, and LAN
   addresses are rejected when tunneling is enabled.
 - The environment value accepts only `true` or `false`; other values fail configuration parsing.
@@ -126,7 +132,7 @@ Rules and behavior:
   `http://127.0.0.1:<listenPort>`, named-tunnel config disabled, `--no-autoupdate`, a loopback-only
   metrics address, and `--loglevel info`.
 - Kera filters `TUNNEL_*`, `CLOUDFLARED_*`, and `NO_TLS_VERIFY` from the child environment.
-- Startup waits up to **30 seconds** for a valid `https://…trycloudflare.com` URL and the first
+- After the executable is ready, startup waits up to **30 seconds** for a valid `https://…trycloudflare.com` URL and the first
   registered edge connection.
 - The URL is public, unauthenticated, random, and changes every session.
 - Both `cloudflared` streams are logged to Kera's `stderr`; recognized URL credentials and query
@@ -283,7 +289,7 @@ KERA_LISTEN_PORT=5000 npx -y kera-mcp --target http://127.0.0.1:3000 --port 4000
 # Frozen install from a checkout
 pnpm install --frozen-lockfile
 pnpm run build
-node dist/index.js --target http://127.0.0.1:3000
+node packages/mcp/dist/index.js --target http://127.0.0.1:3000
 ```
 
 Client `env` alternative:
@@ -292,8 +298,8 @@ Client `env` alternative:
 {
   "mcpServers": {
     "kera": {
-      "command": "node",
-      "args": ["/absolute/path/to/kera/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "kera-mcp"],
       "env": {
         "KERA_TARGET_URL": "http://127.0.0.1:3000",
         "KERA_LISTEN_PORT": "4000",
@@ -315,6 +321,7 @@ Client `env` alternative:
 | :------ | :------ |
 | Listen address | `127.0.0.1` |
 | Listen port | `4000` |
+| Dashboard address and port | `127.0.0.1:4040` |
 | Data directory | `~/.kera` |
 | Database | `~/.kera/traffic.db` |
 | Stored request ring buffer | `1000` rows |
@@ -350,18 +357,4 @@ Kera fails fast with a safe `stderr` message rather than starting in a broken st
 
 ---
 
-## Later phases (not in Milestone 7)
-
-These are **not implemented** and must not be used yet:
-
-| Planned option | Phase | Notes |
-| :------------- | :---- | :---- |
-| `kera listen`, `kera requests`, `kera inspect`, `kera replay`, `kera clear` | Phase 2 | Standalone CLI over the same core. |
-| Live TUI request stream | Phase 2 | Browse and inspect traffic in the terminal. |
-| Dashboard port/options | Phase 3 | Local browser UI. |
-| Hosted webhook relay | Phase 3 | Optional persistent public URLs beyond Quick Tunnel. |
-
-The Claude Code plugin and `get_tunnel_url` are **implemented** in Milestone 7. See
-[[Quickstart and MCP Setup]] and [[MCP Tools Reference]].
-
-See [[Roadmap]] for status.
+See [[Terminal CLI]] and [[Local Dashboard]] for workflows, or [[Roadmap]] for release status.
