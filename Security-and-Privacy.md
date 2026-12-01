@@ -4,8 +4,10 @@ Kera is designed to be **local-first and safe by default**. It captures real tra
 handles real credentials. This page explains the threat model, what Kera protects, what it does
 not, and how to use tunnels and replay responsibly.
 
-See [[Privacy and Data Handling]] for retention, deletion, and when traffic can be shared
-with another service.
+See [[Privacy and Data Handling]] for retention, deletion, and how data may reach a third party.
+Kera has no telemetry or cloud sync. A connected MCP client may share tool results with its
+model provider. Traffic can also leave your machine through a remote upstream or an enabled
+Quick Tunnel.
 
 > **Short version:** Kera binds to loopback, stores raw traffic locally, redacts agent-facing
 > output, restricts replay to one configured target, and keeps MCP `stdout` protocol-clean. A
@@ -18,7 +20,7 @@ with another service.
 | Threat | Default control |
 | :----- | :-------------- |
 | Accidental network exposure | Listener binds to `127.0.0.1` unless you explicitly change `--host`. |
-| Public webhook exposure | Tunneling is off unless you pass `--tunnel` or set `KERA_TUNNEL=true`. |
+| Public webhook exposure | Tunneling is off by default. Use `--tunnel` to enable it, or `KERA_TUNNEL=true` for MCP. |
 | Secret leakage into agent context | Centralized header, query/form, and JSON redaction before compression. |
 | Replay used as an SSRF primitive | Replay is restricted to the configured target origin, with address and redirect guards. |
 | DNS rebinding | Kera resolves, validates, and pins the approved address for the connection. |
@@ -32,8 +34,8 @@ with another service.
 
 - A compromised local user account or root-level attacker.
 - Malware already running with access to your home directory.
-- Provider-side signature verification. Kera labels and replays; it does **not** authenticate
-  senders or re-sign payloads.
+- Webhook authentication. Verify webhook signatures in your upstream app. Kera labels and
+  replays requests without authenticating senders or re-signing payloads.
 - Secrets placed in URL paths, arbitrary header values, or unstructured text. Redaction is
   name-based.
 - Sanitizing proxied traffic. Kera forwards bytes faithfully; it is not a WAF.
@@ -58,8 +60,10 @@ By default:
 - POSIX modes are not applied on Windows.
 - Raw request and response bytes are stored as BLOBs, not redacted copies. Redaction is applied to
   **output**, never written over the original capture.
-- `clear_traffic` permanently removes stored rows. Replay captures and failed attempts also count
-  toward the ring buffer.
+- The store keeps the newest 1,000 captures by default, including failures and replays.
+- Run `kera clear` and confirm, or call `clear_traffic` with `confirm: true`, to delete stored
+  rows. These commands do not securely erase the underlying files or delete copies elsewhere.
+  See [[Privacy and Data Handling]] for file removal.
 
 Because raw traffic is stored, anyone who can read `traffic.db` may be able to recover secrets.
 Treat the data directory as sensitive development data.
@@ -180,8 +184,8 @@ Outbound proxy requests and replays set `x-kera-hop: 1`. Replays also set
 
 ## Public tunnels (opt-in)
 
-`--tunnel` or `KERA_TUNNEL=true` starts a **Cloudflare Quick Tunnel**. This changes the exposure
-model substantially.
+Use `--tunnel` to start a **Cloudflare Quick Tunnel**. The MCP server also accepts
+`KERA_TUNNEL=true`; `kera listen` requires the explicit flag.
 
 ### What the tunnel does
 
@@ -205,11 +209,11 @@ model substantially.
 ### Safe-use checklist
 
 - Use a development target with test data.
-- Keep application authentication and webhook signature verification enabled.
+- Keep application authentication and webhook signature verification enabled in your upstream app.
 - Do not expose admin panels, debug endpoints, or routes that mutate production data.
 - Do not use real production credentials while a tunnel is active.
 - Treat the public URL as public. Remove it from provider settings when finished.
-- Stop the MCP process after testing; Kera stops the tunnel child on shutdown.
+- Stop the Kera process running the tunnel after testing.
 - Prefer local-only traffic when a tunnel is not required.
 - Read `get_tunnel_url` output for status, but do not assume `enabled: true` means safe.
 
