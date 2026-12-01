@@ -48,7 +48,7 @@ Kera is published in the public MCP directories. Each listing installs the same 
 
 | Listing | Where | Notes |
 | :------ | :---- | :---- |
-| Glama | <https://glama.ai/mcp/servers/mcdavidobioha/kera> | Hosted listing with tool schemas, online inspector, and badge |
+| Glama | <https://glama.ai/mcp/servers/mcdavidobioha/kera> | Hosted listing with tool schemas and online inspector |
 | Official MCP Registry | `io.github.mcdavidobioha/kera` | Registry entry declared in [`server.json`](https://github.com/mcdavidobioha/kera/blob/main/server.json) |
 | npm | <https://www.npmjs.com/package/kera-mcp> | Package installed by both listings |
 

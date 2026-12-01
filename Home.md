@@ -2,8 +2,6 @@
 
 **Your local webhook and network antenna for AI coding agents.**
 
-[![Glama MCP Server](https://glama.ai/mcp/servers/mcdavidobioha/kera/badge)](https://glama.ai/mcp/servers/mcdavidobioha/kera)
-
 Kera is a local-first HTTP reverse proxy, webhook receiver, request-capture store, and replay
 engine. It sits between external services and your development server so you and your AI coding
 agent can inspect real HTTP traffic, understand failures, replay requests, and verify fixes
