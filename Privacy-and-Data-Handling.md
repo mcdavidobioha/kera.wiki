@@ -1,8 +1,11 @@
 # Privacy and Data Handling
 
 Kera runs on your machine. It requires no Kera account or Kera-hosted service and sends
-**0 bytes to Kera infrastructure**. Kera does not collect analytics or telemetry, upload
-captures, or sync captures to the cloud.
+**0 bytes to Kera infrastructure**. Kera collects no analytics or telemetry and has no
+cloud sync or hosted capture store.
+
+The local dashboard serves its bundled assets from the loopback listener and uses system
+fonts. It makes no external icon, favicon, or font requests.
 
 ## What Kera stores locally
 
@@ -36,12 +39,18 @@ limits and defaults.
 
 Deleting local captures does not delete backups, exports, editor or model-provider logs,
 or copies held by a service that already received the traffic.
+The clear commands delete SQLite rows; they do not securely erase the underlying files.
 
 ## Redaction before inspection
 
-Default inspection masks `Authorization`, `Cookie`, `Set-Cookie`, recognized API key and
-token headers, webhook signatures, and sensitive fields such as `password`, `api_key`, and
-`secret` in JSON. It also masks recognized values in query strings and URL-encoded forms.
+By default, Kera masks recognized values before returning inspection results to the MCP client:
+
+- **Headers:** `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`, and other
+  credential headers such as `X-API-Key`. This includes recognized webhook signature headers
+  such as `Stripe-Signature` and `X-Shopify-Hmac-Sha256`. Header matching is case-insensitive.
+- **JSON, query strings, and URL-encoded forms:** Recognized field names such as `password`,
+  `api_key`, `access_token`, `secret`, and `signature`. JSON matching includes nested values
+  and arrays. These field names are matched without regard to case, hyphens, or underscores.
 
 Redaction is name-based. Secrets in paths, unrelated header values, or free-form text may
 remain visible. `raw: true` remains redacted unless you start Kera with
@@ -50,20 +59,27 @@ with an AI client. See [[Security and Privacy]] for the masking rules and limits
 
 ## When data leaves your machine
 
-| Feature | What is sent and where |
-| --- | --- |
-| **MCP and your AI client** | Kera sends tool results to your MCP client over local `stdio` when you or the client invokes a tool. The client may include those results in model context or logs. The client's settings and your model provider's policies govern what happens next. Kera never contacts the model provider directly. |
-| **Public Quick Tunnel** | Disabled by default. Enable it with `--tunnel` or MCP `KERA_TUNNEL=true`. Cloudflare terminates public HTTPS, and requests and responses transit Cloudflare between callers and `cloudflared` on your machine. Kera receives requests on `127.0.0.1`. If binary setup is needed, the wrapper may also download the executable from Cloudflare's GitHub releases. |
-| **Dashboard icons** | The dashboard serves bundled SVGs from its local listener, without internet access. There are no Logo.dev or external favicon lookups in the current dashboard; `KERA_LOGO_DEV_TOKEN` and `KERA_UI_EXTERNAL_ICONS` are not supported settings. |
-| **Configured application target** | Forwarded and replayed requests go to the upstream you configure. If it is remote, that traffic leaves your machine. Redaction applies to inspection output, not to forwarding or replay. |
+- **AI model provider:** When you or your connected MCP client invokes a tool, Kera returns
+  the result over local `stdio`. The client may include request and response excerpts in
+  the context it sends to your chosen model provider. Your client's settings and the
+  provider's policies determine how results are sent, logged, or retained. Kera does not
+  contact the model provider directly.
+- **Cloudflare Quick Tunnel:** Off by default. With `--tunnel` (or `KERA_TUNNEL=true` for
+  the MCP server only), Cloudflare terminates public HTTPS. Requests and responses transit
+  Cloudflare, and `cloudflared` delivers incoming requests to `127.0.0.1`. If no executable
+  is already available, tunnel setup may download it from Cloudflare's GitHub releases.
+- **Configured application target:** Kera forwards and replays requests to the upstream
+  you configure. If it is remote, that traffic leaves your machine even with tunneling off.
+  Inspection redaction does not apply to forwarding or replay.
 
 ## Responsible use
 
 - Use synthetic or test data where possible. Do not capture regulated personal data or
   payment-card (PCI) data unless you are authorized to handle it and your environment
   meets the applicable requirements.
-- Keep webhook signature verification and application authentication enabled. A Quick
-  Tunnel is public and can expose every route reachable through the proxy.
+- Keep webhook signature verification and application authentication enabled in your
+  upstream app. A Quick Tunnel is public and can expose every route reachable through
+  the proxy.
 - Review excerpts before sending them to a model provider or pasting them into shared
   logs, issue reports, or chat.
 
