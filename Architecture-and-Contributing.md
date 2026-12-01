@@ -14,7 +14,8 @@ for MCP `stdio`, the [[Terminal CLI]], and the [[Local Dashboard]].
 | `packages/cli/` | Terminal commands, interactive feed, and dashboard startup. |
 | `packages/dashboard/` | Loopback API, live SSE feed, and browser assets bundled with the CLI build. |
 | `tests/unit/` | Pure unit tests for redaction, providers, compression, config, replay guards, diffs, and tunnel parsing. |
-| `tests/integration/` | Proxy/capture, SQLite, replay, service, and spawned MCP `stdio` tests. |
+| `tests/integration/` | Proxy/capture, SQLite, replay, and service integration tests. |
+| `packages/*/tests/` | Runtime registry, built CLI, dashboard API, and spawned MCP `stdio` tests. |
 | `skills/` | Reusable agent skills (`engineering-workflow`, `webhook-debugging`). |
 | `docs/` | Design, architecture, setup, configuration, providers, security, development, publishing, roadmap. |
 
@@ -213,7 +214,7 @@ Details:
 
 ## MCP tool architecture
 
-`src/mcp/server.ts` registers:
+`packages/mcp/src/server.ts` registers:
 
 | Tool | Service call |
 | :--- | :----------- |
@@ -223,6 +224,8 @@ Details:
 | `diff_payloads` | `service.diffPayloads` |
 | `clear_traffic` | `service.clearTraffic` |
 | `get_tunnel_url` | `service.getTunnelStatus` |
+| `get_status` | Core runtime registry (`listRuntimeInstances`) |
+| `stop_server` | Core runtime registry (`stopRuntimeInstances`) |
 
 Shared behavior:
 
@@ -245,7 +248,7 @@ A C++ toolchain may be needed if `better-sqlite3` must compile for your OS/Node 
 ```bash
 git clone https://github.com/mcdavidobioha/kera.git
 cd kera
-git switch feat/milestone-7-kera-mcp   # for Milestone 7 work
+git switch -c fix/my-change
 pnpm install
 ```
 
@@ -316,7 +319,7 @@ Tests are deterministic and local; they do not call Stripe, GitHub, or other liv
 
 1. Read `AGENTS.md`, `docs/DESIGN.md`, and the active roadmap phase.
 2. Stay within the active milestone; do not pull Phase 2/3 work into Phase 1.
-3. Keep core logic in `src/core/` and adapters thin.
+3. Keep core logic in `packages/core/` and adapters thin.
 4. Avoid `any`; narrow `unknown` at boundaries with Zod or guards.
 5. Validate every external input: flags, env vars, tool args, URLs, headers, SQLite rows.
 6. Preserve raw bytes and multi-value headers.

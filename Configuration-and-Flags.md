@@ -22,13 +22,16 @@ and [[Local Dashboard]] for browser setup.
 | `--host <addr>` | `KERA_LISTEN_HOST` | `127.0.0.1` | Hostname or IP address; IPv6 literals may be bracketed |
 | `--port <number>` | `KERA_LISTEN_PORT` | `4000` | Integer `1`–`65535` |
 | `--tunnel` | `KERA_TUNNEL` | `false` | Boolean flag; env accepts only `true` or `false` |
-| — | `KERA_CLOUDFLARED_PATH` | Auto | Executable override in builds with automatic Cloudflare setup |
+| — | `KERA_CLOUDFLARED_PATH` | Auto | Path to a `cloudflared` executable |
 | `--ui-port` | `KERA_UI_PORT` | `4040` | Integer `1`–`65535`; `kera ui` also accepts `--port` |
 | `--data-dir <path>` | `KERA_DATA_DIR` | `~/.kera` | Non-empty directory path; `~/` expands to home |
 | `--max-requests <n>` | `KERA_MAX_STORED_REQUESTS` | `1000` | Positive integer; all retained rows count |
 | `--max-body-bytes <n>` | `KERA_MAX_BODY_BYTES` | `1048576` (1 MiB) | Positive integer; per request or response body |
 | `--log-level <level>` | `KERA_LOG_LEVEL` | `info` | `error`, `warn`, `info`, `debug` |
 | — | `KERA_REDACTION_POLICY` | `redact` | `redact` or `allow-unredacted-raw` (environment-only) |
+
+`--data-dir`, `--max-requests`, `--max-body-bytes`, and `--log-level` are MCP startup flags
+(`kera-mcp` or `kera mcp`). Set the corresponding environment variables for terminal commands.
 
 ---
 
@@ -120,10 +123,9 @@ KERA_TUNNEL=false npx -y kera-mcp --target http://127.0.0.1:3000
 
 Rules and behavior:
 
-- The current source build checks `KERA_CLOUDFLARED_PATH`, then system `PATH`, then the
-  included `cloudflared` wrapper. It can download and cache the executable in `KERA_DATA_DIR`.
-  The currently published `kera-mcp@0.3.1` and `kera-terminal@0.1.0` still use a system executable
-  on `PATH`.
+- Current npm releases check `KERA_CLOUDFLARED_PATH` first, then system `PATH`, then the
+  included `cloudflared` wrapper. If necessary, the wrapper downloads and caches the native
+  executable in `KERA_DATA_DIR` after you enable tunneling.
 - For `kera listen`, opt in with `--tunnel`; `KERA_TUNNEL` applies to the MCP server.
 - Requires `listenHost` to be exactly **`127.0.0.1`**. `localhost`, `::1`, `0.0.0.0`, and LAN
   addresses are rejected when tunneling is enabled.

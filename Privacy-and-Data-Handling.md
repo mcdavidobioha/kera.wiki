@@ -43,7 +43,8 @@ The clear commands delete SQLite rows; they do not securely erase the underlying
 
 ## Redaction before inspection
 
-By default, Kera masks recognized values before returning inspection results to the MCP client:
+By default, Kera masks recognized values in inspection results across MCP, the terminal CLI, and
+the local dashboard:
 
 - **Headers:** `Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`, and other
   credential headers such as `X-API-Key`. This includes recognized webhook signature headers
@@ -71,6 +72,9 @@ with an AI client. See [[Security and Privacy]] for the masking rules and limits
 - **Configured application target:** Kera forwards and replays requests to the upstream
   you configure. If it is remote, that traffic leaves your machine even with tunneling off.
   Inspection redaction does not apply to forwarding or replay.
+- **Installation and upgrades:** `npx` and `npm install` may contact the package registry
+  to install or upgrade Kera. This is package-manager traffic; Kera does not check for updates
+  during normal operation.
 
 ## Responsible use
 

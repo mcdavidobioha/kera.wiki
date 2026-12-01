@@ -134,7 +134,7 @@ verification if the provider checks timestamps or the original delivery URL.
 
 ## The `WebhookProvider` interface
 
-Current interface in `src/core/providers/provider.ts`:
+Current interface in `packages/core/src/providers/provider.ts`:
 
 ```ts
 import type { HeaderMap } from '../capture/types.js';
@@ -177,11 +177,11 @@ The workflow is intentionally small. All eight built-in providers use it.
 
 ### 1. Add a module
 
-Create `src/core/providers/<name>.ts`. Prefer the shared `signedProvider()` helper when detection is
+Create `packages/core/src/providers/<name>.ts`. Prefer the shared `signedProvider()` helper when detection is
 just a signature header plus one JSON field.
 
 ```ts
-// src/core/providers/example.ts
+// packages/core/src/providers/example.ts
 import { signedProvider } from './provider.js';
 
 export const example = signedProvider(
@@ -224,13 +224,13 @@ export const example: WebhookProvider = {
 ### 2. Verify redaction
 
 If the provider has signature headers, confirm they are masked by
-`src/core/redaction/redact.ts`. Header names containing `signature`, `token`, `secret`, `key`, or
+`packages/core/src/redaction/redact.ts`. Header names containing `signature`, `token`, `secret`, `key`, or
 `password` are already masked, and known credential headers are explicitly listed. Add the header
 to the explicit set if it does not match those patterns.
 
 ### 3. Register it
 
-Add the import and instance to `src/core/providers/registry.ts` in the desired precedence order.
+Add the import and instance to `packages/core/src/providers/registry.ts` in the desired precedence order.
 First match wins, so place specific providers before broad ones.
 
 ```ts
@@ -288,7 +288,7 @@ replay behavior.
 - Skill: `/kera:webhook-debugging`
 - Setup details: [[Quickstart and MCP Setup]]
 
-Provider *plugins* in this wiki mean registry modules under `src/core/providers/`. They are
+Provider *plugins* in this wiki mean registry modules under `packages/core/src/providers/`. They are
 in-process, typed, and tested; there is no third-party dynamic plugin loader in Milestone 7.
 
 ---

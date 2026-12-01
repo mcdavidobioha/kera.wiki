@@ -21,6 +21,7 @@ Quick Tunnel.
 | :----- | :-------------- |
 | Accidental network exposure | Listener binds to `127.0.0.1` unless you explicitly change `--host`. |
 | Public webhook exposure | Tunneling is off by default. Use `--tunnel` to enable it, or `KERA_TUNNEL=true` for MCP. |
+| Cross-origin dashboard mutations | The dashboard binds to `127.0.0.1`, validates `Host` and `Origin`, and requires `X-Kera-UI: 1` for mutations. |
 | Secret leakage into agent context | Centralized header, query/form, and JSON redaction before compression. |
 | Replay used as an SSRF primitive | Replay is restricted to the configured target origin, with address and redirect guards. |
 | DNS rebinding | Kera resolves, validates, and pins the approved address for the connection. |
@@ -76,7 +77,7 @@ Redaction is centralized and applied before agent-facing output and diagnostic f
 
 | Surface | Masked values |
 | :------ | :------------ |
-| HTTP headers | `authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-shopify-hmac-sha256`, and names containing `token`, `secret`, `key`, `password`, or `signature`. |
+| HTTP headers | `authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-shopify-hmac-sha256`, Paystack's `verif-hash`, and names containing `token`, `secret`, `key`, `password`, or `signature`. |
 | Query and URL-encoded form parameters | Recognized credential field names, matched after decoding and ignoring case, hyphens, and underscores. |
 | JSON bodies | Recognized credential field names at any depth, including inside arrays. The entire matching value is replaced. |
 | Diagnostic URLs | Recognized query credentials and URL userinfo are masked before logging. |

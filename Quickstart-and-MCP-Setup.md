@@ -28,12 +28,11 @@ npx -y kera-mcp --target http://127.0.0.1:3000
 ### Option B — use the umbrella CLI
 
 ```bash
+npm install -g kera-terminal
 kera mcp --target http://127.0.0.1:3000
 ```
 
-If `mcp` is absent from `kera --help`, use `npx -y kera-mcp` or
-[build from a source checkout](https://github.com/mcdavidobioha/kera/blob/main/docs/DEVELOPMENT.md#run-kera-from-a-source-checkout).
-With a build that supports `kera mcp`, use `"command": "kera"` and
+With `kera-terminal@0.4.0`, use `"command": "kera"` and
 `"args": ["mcp", "--target", "http://127.0.0.1:3000"]` in any client configuration below.
 
 > Kera must be started **once per capture port**. Do not configure two Kera instances with the same
@@ -43,20 +42,19 @@ With a build that supports `kera mcp`, use `"command": "kera"` and
 
 ## Directory & Registry Listings
 
-Kera is published in the public MCP directories. Each listing installs the same released
-`kera-mcp` package:
+Install from npm for `kera-mcp@1.1.0` and its eight tools. Directory listings can lag behind npm:
 
 | Listing | Where | Notes |
 | :------ | :---- | :---- |
 | Glama | <https://glama.ai/mcp/servers/mcdavidobioha/kera> | Hosted listing with tool schemas and online inspector |
-| Official MCP Registry | `io.github.mcdavidobioha/kera` | Registry entry declared in [`server.json`](https://github.com/mcdavidobioha/kera/blob/main/server.json) |
-| npm | <https://www.npmjs.com/package/kera-mcp> | Package installed by both listings |
+| Official MCP Registry | [`io.github.mcdavidobioha/kera`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.mcdavidobioha/kera) | Currently lists `kera-mcp@0.3.0` |
+| npm | <https://www.npmjs.com/package/kera-mcp> | Current release used by `npx -y kera-mcp` |
 
 ---
 
 ## Claude Code
 
-### Plugin install (`kera-mcp@0.3.0`+)
+### Plugin install
 
 On Claude Code **v2.1.275 or later**:
 
@@ -235,8 +233,7 @@ Or set the environment variable in the MCP client config:
 Tunnel mode requires the listener to stay on the literal address **`127.0.0.1`**. Kera rejects
 `--host localhost`, `::1`, `0.0.0.0`, or any other interface when `--tunnel` is enabled.
 
-The current source build can download and cache `cloudflared` automatically. Published
-`kera-mcp` versions through `0.3.1` still require a system executable on the MCP client's `PATH`.
+Current npm releases can download and cache `cloudflared` automatically when you enable tunneling.
 See [[Configuration and Flags]] for binary setup and overrides.
 
 ### 2. Ask the agent for the URL

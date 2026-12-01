@@ -19,27 +19,22 @@ For a one-off run, or if another npm package already provides `kera`:
 npx --yes --package=kera-terminal -- kera --help
 ```
 
-The CLI package includes the [[Local Dashboard]]. Use a release that lists `ui` in `kera --help`.
+`kera-terminal@0.4.0` includes `kera mcp` and the [[Local Dashboard]].
 Start the proxy and dashboard together with `kera listen 3000 --dashboard`, or run `kera ui`
 to inspect existing captures at <http://127.0.0.1:4040>.
 
 ## Update Kera
 
-On releases that list `update` in `kera --help`:
+`kera update` is in [PR #35](https://github.com/mcdavidobioha/kera/pull/35) and has not shipped
+in `kera-terminal@0.4.0`. Update a global npm install with npm:
 
 ```bash
 kera --version
-kera update --check
-kera update
+npm install -g kera-terminal@latest
 ```
 
-`kera update --check` compares your installed version with the latest release on npm without
-installing anything. `kera update` asks before upgrading a global npm install; add `--yes`
-to skip confirmation. For `npx`, pnpm, Yarn, or other non-global-npm installs, Kera prints a
-manual command. Kera only checks for updates when you run this command.
-
-After upgrading, run `kera stop --all` and relaunch your instances, or restart active
-`kera listen` and `kera ui` processes individually.
+After upgrading, restart your running CLI and dashboard processes and reconnect any MCP clients
+using `kera mcp`.
 
 ## Capture and inspect traffic
 
@@ -77,7 +72,7 @@ webhooks are not re-signed.
 
 ## Manage running instances
 
-Use a `kera-terminal` release that lists `status` and `stop` in `kera --help`.
+`kera-terminal@0.4.0` includes `status` and `stop`.
 
 ```bash
 kera status

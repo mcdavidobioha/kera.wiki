@@ -74,7 +74,7 @@ Kera closes that loop locally:
 | Packages | [`kera-mcp`](https://www.npmjs.com/package/kera-mcp) and [`kera-terminal`](https://www.npmjs.com/package/kera-terminal) |
 | Phase 1 | **Complete** (Milestones 0–6) |
 | Phase 1.5 / Milestone 7 | **Complete and shipped**: Quick Tunnel, `get_tunnel_url`, Claude Code plugin |
-| MCP tools | **6**: `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`, `clear_traffic`, `get_tunnel_url` |
+| MCP tools | **8**: `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`, `clear_traffic`, `get_tunnel_url`, `get_status`, `stop_server` |
 | Tunnel | Off by default. See [[Configuration and Flags]] for binary setup and overrides. |
 | Listings | [Glama](https://glama.ai/mcp/servers/mcdavidobioha/kera) and Official MCP Registry `io.github.mcdavidobioha/kera` |
 | Interfaces | MCP `stdio`, [[Terminal CLI]], and [[Local Dashboard]] |
@@ -83,8 +83,8 @@ Kera closes that loop locally:
 | Telemetry | None |
 | Hosted service | None required |
 
-> **Release verification:** npm publishes `kera-mcp@0.3.0`, which includes tunneling and
-> `get_tunnel_url`. Call `tools/list` to confirm the tool is present in your client. See [[Roadmap]].
+> **Current npm releases:** `kera-mcp@1.1.0` and `kera-terminal@0.4.0`. The Official MCP Registry
+> listing still resolves to `kera-mcp@0.3.0`. Install from npm for the current tool set.
 
 ---
 
@@ -113,9 +113,8 @@ npm install -g kera-terminal
 kera listen 3000
 ```
 
-**Local dashboard:** with a build that includes dashboard assets, run
-`kera listen 3000 --dashboard` instead and open <http://127.0.0.1:4040>. See [[Local Dashboard]]
-for npm setup and controls.
+**Local dashboard:** run `kera listen 3000 --dashboard` and open <http://127.0.0.1:4040>. See
+[[Local Dashboard]] for setup and controls.
 
 Then send traffic to **`http://127.0.0.1:4000`** instead of port `3000`. If you connected Kera
 to your MCP client, ask your agent:
@@ -133,7 +132,7 @@ Full client setup: [[Quickstart and MCP Setup]].
 | [[Quickstart and MCP Setup]] | Claude Code plugin, `claude mcp add`, Cursor, Windsurf, Claude Desktop, Cline, and tunnels. |
 | [[Terminal CLI]] | npm install, capture, terminal live feed, scripting, inspection, and replay. |
 | [[Local Dashboard]] | Browser setup, live filters, redacted inspection, replay, and payload diffs. |
-| [[MCP Tools Reference]] | All six tools, exact input schemas, defaults, output shapes, errors, and prompt examples. |
+| [[MCP Tools Reference]] | All eight tools, input schemas, defaults, output shapes, errors, and prompt examples. |
 | [[Configuration and Flags]] | All CLI flags, `KERA_*` variables, defaults, limits, tunnel constraints, and POSIX permissions. |
 | [[Webhook Providers and Plugins]] | Universal capture, built-in provider labels, the `WebhookProvider` interface, and adding providers. |
 | [[Security and Privacy]] | Redaction, SSRF/DNS-rebinding defenses, loop prevention, tunnel exposure, and `stdio` isolation. |

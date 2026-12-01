@@ -11,8 +11,7 @@ Install `kera-terminal` with Node.js 20 or newer:
 npm install -g kera-terminal
 ```
 
-Use a release that lists `ui` in `kera --help`. The CLI package includes the dashboard server
-and browser assets.
+`kera-terminal@0.4.0` bundles the dashboard server and browser assets.
 
 Start your app on port `3000`, then launch the proxy and dashboard together:
 
@@ -39,7 +38,9 @@ dashboard port, set `KERA_UI_PORT`, pass `kera ui --port 4140`, or use
   Provider marks appear in both the list and inspector.
 - Search by path, ID, provider, or redacted request body text. **Pause** holds the list and shows
   how many captures or replays are queued. Turn **Auto-scroll** off to keep your place while live.
-- With `kera listen 3000 --dashboard --tunnel`, click the active tunnel URL in the header to copy it.
+- To find an active tunnel started by `kera listen --tunnel`, run `kera status`.
+  In `kera-terminal@0.4.0`, the dashboard header may omit the URL for a tunnel started by the
+  same `listen` process.
 
 | Shortcut | Action |
 | --- | --- |

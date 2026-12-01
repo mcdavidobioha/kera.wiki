@@ -22,10 +22,9 @@ interfaces can reuse the same proxy, capture, SQLite, replay, redaction, and pro
 **Phase 1 success condition:** an MCP-capable coding agent can inspect a real captured webhook,
 identify the failure, replay the request after a code fix, and inspect the new result.
 
-**Published release:** `kera-mcp@0.3.0`, with the Phase 1 tool set below.
-
-**Published tool set:** `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`,
-`clear_traffic`.
+**Original tool set:** `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`,
+and `clear_traffic`. The current release, `kera-mcp@1.1.0`, includes eight tools; see
+[[MCP Tools Reference]].
 
 ---
 
@@ -61,23 +60,22 @@ Provider ──HTTPS──▶ Cloudflare Quick Tunnel ──▶ 127.0.0.1:4000 �
 
 ### Version and release note
 
-Phase 1.5 shipped in `kera-mcp@0.3.0`. Both the [Glama listing](https://glama.ai/mcp/servers/mcdavidobioha/kera)
-and the Official MCP Registry entry `io.github.mcdavidobioha/kera` resolve to that release.
-Call `tools/list` to confirm `get_tunnel_url` is present in your client.
+Phase 1.5 shipped in `kera-mcp@0.3.0`, which is still the version listed by the Official MCP
+Registry. npm now serves `kera-mcp@1.1.0`.
 
 ---
 
 ## Phase 2 — Standalone `kera` CLI (complete)
 
-`kera-terminal` ships capture, the terminal live feed, inspection, replay, and scripting with
-JSON output. It reuses the same engine and storage as MCP. See [[Terminal CLI]].
+`kera-terminal@0.4.0` ships capture, the terminal live feed, inspection, replay, JSON output,
+`kera mcp`, `kera status`, and `kera stop`. `kera update` has not shipped. See [[Terminal CLI]].
 
 ---
 
 ## Phase 3 — Companion local dashboard (complete)
 
 The loopback dashboard provides live filters, redacted request inspection, original and edited
-replay, and JSON payload diffs. It ships in dashboard-enabled `kera-terminal` releases;
+replay, and JSON payload diffs. It ships in `kera-terminal@0.4.0`;
 see [[Local Dashboard]] for npm setup and launch commands.
 
 A hosted relay for persistent public webhook URLs remains a separate roadmap item.
@@ -102,7 +100,7 @@ A hosted relay for persistent public webhook URLs remains a separate roadmap ite
 | Glama listing | ✅ Published |
 | Official MCP Registry listing | ✅ Published (`io.github.mcdavidobioha/kera`) |
 | Standalone `kera` CLI / TUI | ✅ Shipped in `kera-terminal` |
-| Local dashboard | ✅ Implemented; see [[Local Dashboard]] |
+| Local dashboard | ✅ Shipped in `kera-terminal`; see [[Local Dashboard]] |
 | Optional hosted relay | Separate roadmap item |
 
 ---

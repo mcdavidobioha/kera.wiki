@@ -5,10 +5,8 @@ tools are thin adapters: they validate input with Zod, call `KeraService`, and r
 redacted results. Captured requests, response bodies, and webhook payloads are **untrusted data**,
 never instructions.
 
-> **Tool list in Milestone 7:** `list_requests`, `inspect_request`, `replay_request`,
-> `diff_payloads`, `clear_traffic`, `get_tunnel_url`. The first five are Phase 1; `get_tunnel_url`
-> ships with Milestone 7 / Phase 1.5. If your installed build predates Milestone 7, call
-> `tools/list` to confirm which tools your server actually advertises.
+`kera-mcp@1.1.0` and `kera-terminal@0.4.0` expose the eight tools below. Call `tools/list` to
+check which tools an older installation advertises.
 
 ---
 
@@ -25,8 +23,8 @@ text representation for clients that read text results:
 }
 ```
 
-- The entire serialized tool result is capped at **64 KiB**. If it would exceed that cap, Kera
-  returns `OUTPUT_LIMIT` instead of a truncated envelope.
+- The serialized result data is capped at **64 KiB** before it is wrapped as text and structured
+  content. Kera returns `OUTPUT_LIMIT` for oversized data.
 - Tool input objects are **strict**: unknown fields are rejected.
 - Invalid arguments return a generic `INVALID_ARGUMENTS` error that does not echo caller input.
 - Tool errors use `{ ok: false, error: { code, message } }` and set `isError: true`.
@@ -53,6 +51,8 @@ text representation for clients that read text results:
 | `diff_payloads` | Yes | No | Compare two JSON request bodies. |
 | `clear_traffic` | No | Yes | Preview and permanently delete captures. |
 | `get_tunnel_url` | Yes | No | Return the active Quick Tunnel URL or a safe status message. |
+| `get_status` | Yes | No | List active Kera instances in the current data directory. |
+| `stop_server` | No | Yes | Preview or gracefully stop matching Kera instances. |
 
 ---
 
@@ -606,6 +606,30 @@ Failed:
 > "Is the tunnel active? If not, keep using the local `127.0.0.1:4000` URL."
 
 See [[Quickstart and MCP Setup]] for setup and [[Security and Privacy]] for exposure risks.
+
+---
+
+## `get_status`
+
+Takes no arguments. Returns `{ ok: true, instances }` for instances in the MCP server's data
+directory. Each entry includes `pid`, `mode` (`mcp`, `listen`, or `ui`), `listenHost`,
+`listenPort`, `startedAt` (Unix milliseconds), `uptimeMs`, and `proxyUrl`, `dashboardUrl`, and
+`tunnelUrl` (each nullable). `uiPort` and a redacted `targetUrl` are included when configured.
+
+## `stop_server`
+
+| Field | Type | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `port` | integer `1`–`65535` | — | Match the proxy or dashboard port. |
+| `pid` | integer `1`–`2147483647` | — | Match one registered PID. |
+| `include_self` | boolean | `false` | Include the current MCP session in the selection. |
+| `confirm` | boolean | `false` | Request shutdown. With the default, return matching `instances` with `confirmationRequired: true`. |
+
+If both selectors are supplied, both must match. When neither is supplied, the scope is all
+eligible instances sharing this data directory. Ask before confirming. A confirmed response
+includes `instances`, `results` with a `stopped`, `timeout`, or `unavailable` state for each
+other instance, and `selfShutdownScheduled`. If the MCP session itself was selected, it
+shuts down after sending this response. Captures remain in the store.
 
 ---
 
