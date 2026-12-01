@@ -20,17 +20,19 @@ interfaces can reuse the same proxy, capture, SQLite, replay, redaction, and pro
 | Milestone 6 | ✅ | Eight provider labels, signed-replay warnings, debugging skill, release verification |
 
 **Phase 1 success condition:** an MCP-capable coding agent can inspect a real captured webhook,
-identify the failure, replay the request after a code fix, and inspect the new result. This is
-implemented.
+identify the failure, replay the request after a code fix, and inspect the new result.
+
+**Published release:** `kera-mcp@0.3.0`, with the Phase 1 tool set below.
 
 **Published tool set:** `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`,
 `clear_traffic`.
 
 ---
 
-## Phase 1.5 — Opt-in tunnels and Claude Code plugin (Milestone 7, implemented)
+## Phase 1.5 — Opt-in tunnels, Claude Code plugin, and MCP listings (complete)
 
-**Delivered in source:** external webhook delivery without a hosted Kera account.
+**Delivered:** external webhook delivery without a hosted Kera account, packaged for Claude Code,
+and listed in the public MCP directories.
 
 | Item | Status | Details |
 | :--- | :----- | :------ |
@@ -40,6 +42,9 @@ implemented.
 | Claude Code plugin | ✅ | Marketplace install, bundled MCP launcher, webhook debugging skill |
 | Plugin launcher | ✅ | Runs `npx -y kera-mcp` |
 | Tunnel safety docs | ✅ | Public exposure, route coverage, logs, shutdown, and opt-in rules |
+| npm release | ✅ | `kera-mcp@0.3.0` includes tunneling and `get_tunnel_url` |
+| Glama listing | ✅ | <https://glama.ai/mcp/servers/mcdavidobioha/kera> |
+| Official MCP Registry | ✅ | `io.github.mcdavidobioha/kera` |
 
 ### Phase 1.5 behavior
 
@@ -56,12 +61,9 @@ Provider ──HTTPS──▶ Cloudflare Quick Tunnel ──▶ 127.0.0.1:4000 �
 
 ### Version and release note
 
-The Milestone 7 branch labels the feature set **v0.2.0**, while npm already publishes
-`kera-mcp@0.2.0` from the completed Phase 1 line. Before publishing, the maintainers must choose
-the next unused version (for example, a new minor) and run the owner-approved release workflow.
-
-Until a release containing Milestone 7 is published, verify `tools/list` for `get_tunnel_url` or
-run a local Milestone 7 build. See [[Quickstart and MCP Setup]].
+Phase 1.5 shipped in `kera-mcp@0.3.0`. Both the [Glama listing](https://glama.ai/mcp/servers/mcdavidobioha/kera)
+and the Official MCP Registry entry `io.github.mcdavidobioha/kera` resolve to that release.
+Call `tools/list` to confirm `get_tunnel_url` is present in your client.
 
 ---
 
@@ -126,10 +128,11 @@ Status: **not implemented**.
 | MCP `stdio` server | ✅ Shipped |
 | Eight webhook provider labels | ✅ Shipped |
 | `clear_traffic` confirmation flow | ✅ Shipped |
-| Opt-in Cloudflare Quick Tunnel | ✅ Implemented (Milestone 7) |
-| `get_tunnel_url` | ✅ Implemented (Milestone 7) |
-| Claude Code plugin | ✅ Implemented (Milestone 7) |
-| Published release containing Milestone 7 | ⏳ Pending owner-approved release |
+| Opt-in Cloudflare Quick Tunnel | ✅ Shipped in `0.3.0` |
+| `get_tunnel_url` | ✅ Shipped in `0.3.0` |
+| Claude Code plugin | ✅ Shipped in `0.3.0` |
+| Glama listing | ✅ Published |
+| Official MCP Registry listing | ✅ Published (`io.github.mcdavidobioha/kera`) |
 | Standalone `kera` CLI / TUI | 🔜 Phase 2 |
 | Local dashboard | 🔜 Phase 3 |
 | Optional hosted relay | 🔜 Phase 3 |

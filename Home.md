@@ -2,6 +2,8 @@
 
 **Your local webhook and network antenna for AI coding agents.**
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/mcdavidobioha/kera/badge)](https://glama.ai/mcp/servers/mcdavidobioha/kera)
+
 Kera is a local-first HTTP reverse proxy, webhook receiver, request-capture store, and replay
 engine. It sits between external services and your development server so you and your AI coding
 agent can inspect real HTTP traffic, understand failures, replay requests, and verify fixes
@@ -72,21 +74,20 @@ Kera closes that loop locally:
 
 | Item | Status |
 | :--- | :----- |
-| Package | `kera-mcp` (npm) |
+| Package | `kera-mcp@0.3.0` (npm) |
 | Phase 1 | **Complete** (Milestones 0–6) |
-| Phase 1.5 / Milestone 7 | **Implemented in source**: Quick Tunnel, `get_tunnel_url`, Claude Code plugin |
+| Phase 1.5 / Milestone 7 | **Complete and shipped**: Quick Tunnel, `get_tunnel_url`, Claude Code plugin |
 | MCP tools | **6**: `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`, `clear_traffic`, `get_tunnel_url` |
 | Tunnel | Off by default; requires `cloudflared` on `PATH` and `--tunnel` / `KERA_TUNNEL=true` |
+| Listings | [Glama](https://glama.ai/mcp/servers/mcdavidobioha/kera) and Official MCP Registry `io.github.mcdavidobioha/kera` |
 | Interfaces | MCP `stdio` server (shipped); plugin packaging included |
 | Node.js | `>=20` required; Node 22 recommended |
 | License | MIT |
 | Telemetry | None |
 | Hosted service | None required |
 
-> **Release verification:** npm currently lists `kera-mcp@0.2.0`. Milestone 7 also labels its
-> feature set v0.2.0, but Phase 1's 0.2.0 was published before Milestone 7. Check `tools/list` for
-> `get_tunnel_url` (or run a local Milestone 7 build) before relying on tunnel features. A new
-> owner-approved release is required to publish the Milestone 7 code. See [[Roadmap]].
+> **Release verification:** npm publishes `kera-mcp@0.3.0`, which includes tunneling and
+> `get_tunnel_url`. Call `tools/list` to confirm the tool is present in your client. See [[Roadmap]].
 
 ---
 
@@ -142,6 +143,8 @@ Full client setup: [[Quickstart and MCP Setup]].
 
 - Repository: <https://github.com/mcdavidobioha/kera>
 - npm: <https://www.npmjs.com/package/kera-mcp>
+- Glama: <https://glama.ai/mcp/servers/mcdavidobioha/kera>
+- Official MCP Registry: `io.github.mcdavidobioha/kera`
 - Issues: <https://github.com/mcdavidobioha/kera/issues>
 - Releases: <https://github.com/mcdavidobioha/kera/releases>
 - Security policy: [SECURITY.md](https://github.com/mcdavidobioha/kera/blob/main/SECURITY.md)
