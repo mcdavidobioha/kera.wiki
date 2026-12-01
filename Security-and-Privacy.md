@@ -4,6 +4,9 @@ Kera is designed to be **local-first and safe by default**. It captures real tra
 handles real credentials. This page explains the threat model, what Kera protects, what it does
 not, and how to use tunnels and replay responsibly.
 
+See [[Privacy and Data Handling]] for retention, deletion, and when traffic can be shared
+with another service.
+
 > **Short version:** Kera binds to loopback, stores raw traffic locally, redacts agent-facing
 > output, restricts replay to one configured target, and keeps MCP `stdout` protocol-clean. A
 > Quick Tunnel is opt-in and makes your local proxy reachable from the public internet.

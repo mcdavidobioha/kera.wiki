@@ -137,6 +137,7 @@ Full client setup: [[Quickstart and MCP Setup]].
 | [[Configuration and Flags]] | All CLI flags, `KERA_*` variables, defaults, limits, tunnel constraints, and POSIX permissions. |
 | [[Webhook Providers and Plugins]] | Universal capture, built-in provider labels, the `WebhookProvider` interface, and adding providers. |
 | [[Security and Privacy]] | Redaction, SSRF/DNS-rebinding defenses, loop prevention, tunnel exposure, and `stdio` isolation. |
+| [[Privacy and Data Handling]] | What stays local, what can leave your machine, and how to delete captures. |
 | [[Architecture and Contributing]] | Core/adapter boundaries, tunnel lifecycle, SQLite schema, `pnpm` commands, tests, and PR rules. |
 | [[Roadmap]] | Phase 1, Milestone 7 / Phase 1.5, Phase 2, and Phase 3 status. |
 

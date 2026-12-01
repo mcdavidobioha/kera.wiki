@@ -13,6 +13,7 @@
 - [[MCP Tools Reference]]
 - [[Webhook Providers and Plugins]]
 - [[Security and Privacy]]
+- [[Privacy and Data Handling]]
 - [[Architecture and Contributing]]
 - [[Roadmap]]
 
