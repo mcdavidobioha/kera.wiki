@@ -23,6 +23,24 @@ The CLI package includes the [[Local Dashboard]]. Use a release that lists `ui` 
 Start the proxy and dashboard together with `kera listen 3000 --dashboard`, or run `kera ui`
 to inspect existing captures at <http://127.0.0.1:4040>.
 
+## Update Kera
+
+On releases that list `update` in `kera --help`:
+
+```bash
+kera --version
+kera update --check
+kera update
+```
+
+`kera update --check` compares your installed version with the latest release on npm without
+installing anything. `kera update` asks before upgrading a global npm install; add `--yes`
+to skip confirmation. For `npx`, pnpm, Yarn, or other non-global-npm installs, Kera prints a
+manual command. Kera only checks for updates when you run this command.
+
+After upgrading, run `kera stop --all` and relaunch your instances, or restart active
+`kera listen` and `kera ui` processes individually.
+
 ## Capture and inspect traffic
 
 Start your app on port `3000`, then run:
