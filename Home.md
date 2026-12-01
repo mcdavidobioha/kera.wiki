@@ -117,7 +117,7 @@ kera listen 3000
 
 **Local dashboard:** with a build that includes dashboard assets, run
 `kera listen 3000 --dashboard` instead and open <http://127.0.0.1:4040>. See [[Local Dashboard]]
-for the current source-build instructions.
+for npm setup and controls.
 
 Then send traffic to **`http://127.0.0.1:4000`** instead of port `3000`. If you connected Kera
 to your MCP client, ask your agent:

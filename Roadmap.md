@@ -77,8 +77,8 @@ JSON output. It reuses the same engine and storage as MCP. See [[Terminal CLI]].
 ## Phase 3 — Companion local dashboard (complete)
 
 The loopback dashboard provides live filters, redacted request inspection, original and edited
-replay, and JSON payload diffs. It is available from the current source build; see
-[[Local Dashboard]] for npm availability and launch commands.
+replay, and JSON payload diffs. It ships in dashboard-enabled `kera-terminal` releases;
+see [[Local Dashboard]] for npm setup and launch commands.
 
 A hosted relay for persistent public webhook URLs remains a separate roadmap item.
 

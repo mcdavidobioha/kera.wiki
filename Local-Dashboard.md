@@ -5,20 +5,14 @@ and compare JSON payloads. It shares the same SQLite store as the [[Terminal CLI
 
 ## Start the dashboard
 
-The `kera-terminal@0.1.0` npm package does not include the dashboard. To try it now, build
-from `main` with Node.js 20 or newer and pnpm:
+Install `kera-terminal` with Node.js 20 or newer:
 
 ```bash
-git clone https://github.com/mcdavidobioha/kera.git
-cd kera
-pnpm install --frozen-lockfile
-pnpm run build
-alias kera="node \"$PWD/packages/cli/dist/index.js\""
+npm install -g kera-terminal
 ```
 
-The alias applies to this terminal. See the
-[development guide](https://github.com/mcdavidobioha/kera/blob/main/docs/DEVELOPMENT.md#run-kera-from-a-source-checkout)
-for more source-build options.
+Use a release that lists `ui` in `kera --help`. The CLI package includes the dashboard server
+and browser assets.
 
 Start your app on port `3000`, then launch the proxy and dashboard together:
 
@@ -38,17 +32,35 @@ Set the same `KERA_DATA_DIR` as the capture process if it uses a custom store. T
 dashboard port, set `KERA_UI_PORT`, pass `kera ui --port 4140`, or use
 `kera listen 3000 --dashboard --ui-port 4140`. The dashboard always binds to `127.0.0.1`.
 
+## Control the live feed
+
+- Switch among **Light**, **Dark**, and **System** in the toolbar. Your preference is saved in the browser.
+- Select **All**, **2xx**, **4xx**, **5xx**, or **Replays** and choose a provider to narrow the list.
+  Provider marks appear in both the list and inspector.
+- Search by path, ID, provider, or redacted request body text. **Pause** holds the list and shows
+  how many captures or replays are queued. Turn **Auto-scroll** off to keep your place while live.
+- With `kera listen 3000 --dashboard --tunnel`, click the active tunnel URL in the header to copy it.
+
+| Shortcut | Action |
+| --- | --- |
+| `/`, `⌘K`, or `Ctrl+K` | Focus search |
+| `j` / `↓`, `k` / `↑` | Navigate requests |
+| `r` | Replay the selected request |
+| `c` | Copy a redacted curl command |
+| `Esc` | Close the open editor, comparison, or inspector |
+
 ## Inspect and replay
 
 1. Filter the live request list by status, provider, or path, or use search. Select a capture to
-   inspect headers, payload, response, and timing.
+   inspect headers, payload, response, and timing. Use **Copy headers** or **Copy payload** in the
+   corresponding tab, or **Copy as curl** for an always-redacted shell command.
 2. Turn on **Raw view** for a larger preview. It still redacts recognized credential fields unless
    Kera was started with `KERA_REDACTION_POLICY=allow-unredacted-raw`.
 3. Choose **Replay original** to send the saved request once, or **Edit & replay** to replace or
    remove the body or override headers. Replays invoke your app again. Editing a signed webhook
    can invalidate its signature.
 4. Choose **Compare original & replay** to view the JSON payload diff. **Compare payloads** also
-   accepts two capture IDs.
+   accepts two capture IDs. Switch between **Side by side** and **Inline**.
 
 **Clear traffic** asks for confirmation before deleting captures from the shared store. The UI
 stays on loopback even when you enable a tunnel for the proxy.

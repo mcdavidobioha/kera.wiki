@@ -19,9 +19,9 @@ For a one-off run, or if another npm package already provides `kera`:
 npx --yes --package=kera-terminal -- kera --help
 ```
 
-The current npm release provides the terminal commands. To use `kera ui`, `kera listen --dashboard`,
-or `kera mcp`, use the current source build if those commands are absent from `kera --help`.
-See [Run Kera from a source checkout](https://github.com/mcdavidobioha/kera/blob/main/docs/DEVELOPMENT.md#run-kera-from-a-source-checkout).
+The CLI package includes the [[Local Dashboard]]. Use a release that lists `ui` in `kera --help`.
+Start the proxy and dashboard together with `kera listen 3000 --dashboard`, or run `kera ui`
+to inspect existing captures at <http://127.0.0.1:4040>.
 
 ## Capture and inspect traffic
 
