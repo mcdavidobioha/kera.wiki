@@ -1,5 +1,8 @@
 # Kera
 
+[![kera-mcp npm downloads](https://img.shields.io/npm/dt/kera-mcp?color=10B981&label=kera-mcp%20downloads)](https://www.npmjs.com/package/kera-mcp)
+[![kera-terminal npm downloads](https://img.shields.io/npm/dw/kera-terminal?color=10B981&label=kera-terminal%2Fweek)](https://www.npmjs.com/package/kera-terminal)
+
 **Your local webhook and network antenna for AI coding agents.**
 
 Kera is a local-first HTTP reverse proxy, webhook receiver, request-capture store, and replay
@@ -76,7 +79,7 @@ Kera closes that loop locally:
 | Phase 1.5 / Milestone 7 | **Complete and shipped**: Quick Tunnel, `get_tunnel_url`, Claude Code plugin |
 | MCP tools | **8**: `list_requests`, `inspect_request`, `replay_request`, `diff_payloads`, `clear_traffic`, `get_tunnel_url`, `get_status`, `stop_server` |
 | Tunnel | Off by default. See [[Configuration and Flags]] for binary setup and overrides. |
-| Listings | [Glama](https://glama.ai/mcp/servers/mcdavidobioha/kera) and Official MCP Registry `io.github.mcdavidobioha/kera` |
+| Listings | [Glama](https://glama.ai/mcp/servers/mcdavidobioha/kera), [mcprush](https://mcprush.com/mcdavidobioha/kera-mcp) and Official MCP Registry `io.github.mcdavidobioha/kera` |
 | Interfaces | MCP `stdio`, [[Terminal CLI]], and [[Local Dashboard]] |
 | Node.js | `>=20` required; Node 22 recommended |
 | License | MIT |
@@ -147,6 +150,7 @@ Full client setup: [[Quickstart and MCP Setup]].
 - Repository: <https://github.com/mcdavidobioha/kera>
 - npm: [`kera-mcp`](https://www.npmjs.com/package/kera-mcp) · [`kera-terminal`](https://www.npmjs.com/package/kera-terminal)
 - Glama: <https://glama.ai/mcp/servers/mcdavidobioha/kera>
+- mcprush: <https://mcprush.com/mcdavidobioha/kera-mcp>
 - Official MCP Registry: `io.github.mcdavidobioha/kera`
 - Issues: <https://github.com/mcdavidobioha/kera/issues>
 - Releases: <https://github.com/mcdavidobioha/kera/releases>
