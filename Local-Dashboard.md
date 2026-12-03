@@ -77,6 +77,14 @@ requests are flagged for your agent. Stop asks first; stopping the MCP server re
 editor's Kera tools until it restarts the server, and stopping the process that serves the page
 ends the dashboard. It uses the same control channel as `kera stop`.
 
+The **Public URL** switch at the end of the address pill starts and stops the Cloudflare tunnel
+for a running `kera listen`, without restarting it. Turning it on asks first, because anyone with
+the link can then call every route of your app. While it is on, a warning bar under the header
+shows the URL with a **Turn off** button. A standalone `kera ui` can control the tunnel only when
+exactly one `kera listen` is running. The first-run screen has a **Turn on public URL** button too.
+`kera restart` still restarts with the original launch flags, so it does not keep a tunnel turned
+on from the dashboard.
+
 **Clear traffic** asks for confirmation before deleting captures from the shared store. The UI
 stays on loopback even when you enable a tunnel for the proxy.
 
