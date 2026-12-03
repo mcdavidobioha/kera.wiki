@@ -20,8 +20,10 @@ npx --yes --package=kera-terminal -- kera --help
 ```
 
 `kera-terminal@0.4.0` includes `kera mcp` and the [[Local Dashboard]].
-Start the proxy and dashboard together with `kera listen 3000 --dashboard`, or run `kera ui`
-to inspect existing captures at <http://127.0.0.1:4040>.
+`kera listen 3000` starts the proxy and the dashboard together and opens the dashboard from an
+interactive terminal. Pass `--no-dashboard` for a headless run or `--no-open` (or
+`KERA_NO_OPEN=true`) to skip the browser tab. Run `kera ui` to inspect existing captures at
+<http://127.0.0.1:4040> without a proxy.
 
 ## Update Kera
 
@@ -64,6 +66,7 @@ kera inspect '<capture-id>'
 | `kera mcp --target http://127.0.0.1:3000` | Starts the MCP server over `stdio`. See [[Quickstart and MCP Setup]]. |
 | `kera status` | Lists running Kera instances with their PIDs, proxy, dashboard, and tunnel URLs, and uptime. Add `--json` for structured output. |
 | `kera stop` | Gracefully stops the only running instance. Use `--port`, `--pid`, or `--all` to select a scope. |
+| `kera restart` | Restarts running `kera listen` and `kera ui` instances in the background with their saved settings. Use `--port`, `--pid`, or `--all`. |
 
 `listen --json` and `tui --json` stream one summary per line. `requests --json` emits a single
 array. In the interactive feed, press `r` then `y` to confirm replay of the last failed capture,
@@ -78,6 +81,7 @@ webhooks are not re-signed.
 kera status
 kera stop --port 4000
 kera stop --all
+kera restart --all
 ```
 
 These commands find instances in the current `KERA_DATA_DIR`. A port can identify either

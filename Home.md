@@ -116,8 +116,9 @@ npm install -g kera-terminal
 kera listen 3000
 ```
 
-**Local dashboard:** run `kera listen 3000 --dashboard` and open <http://127.0.0.1:4040>. See
-[[Local Dashboard]] for setup and controls.
+**Local dashboard:** `kera listen 3000` also starts the dashboard at <http://127.0.0.1:4040> and
+opens it in your browser (`--no-dashboard` and `--no-open` turn that off). Use `kera restart` to
+restart a running instance with its saved settings. See [[Local Dashboard]] for setup and controls.
 
 Then send traffic to **`http://127.0.0.1:4000`** instead of port `3000`. If you connected Kera
 to your MCP client, ask your agent:

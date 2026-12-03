@@ -13,14 +13,17 @@ npm install -g kera-terminal
 
 `kera-terminal@0.4.0` bundles the dashboard server and browser assets.
 
-Start your app on port `3000`, then launch the proxy and dashboard together:
+Start your app on port `3000`. `kera listen` launches the proxy and the dashboard together:
 
 ```bash
-kera listen 3000 --dashboard
+kera listen 3000
 ```
 
-Send test traffic to **`http://127.0.0.1:4000`** and open **<http://127.0.0.1:4040>** in your
-browser. If Kera is already capturing traffic in another process, use standalone mode:
+Send test traffic to **`http://127.0.0.1:4000`**. The dashboard is at
+**<http://127.0.0.1:4040>** and opens in your browser when you start Kera from an interactive
+terminal. Use `--no-open` (or `KERA_NO_OPEN=true`) to skip the browser tab, and `--no-dashboard`
+for a headless run; `--dashboard` is still accepted. CI, pipes and `kera restart` never open a
+tab. If port `4040` is already in use, Kera prints a warning and keeps the proxy running. If Kera is already capturing traffic in another process, use standalone mode:
 
 ```bash
 kera ui                 # View traffic without starting a proxy
@@ -29,7 +32,7 @@ kera ui --target 3000   # Also enable replay to the local app
 
 Set the same `KERA_DATA_DIR` as the capture process if it uses a custom store. To change the
 dashboard port, set `KERA_UI_PORT`, pass `kera ui --port 4140`, or use
-`kera listen 3000 --dashboard --ui-port 4140`. The dashboard always binds to `127.0.0.1`.
+`kera listen 3000 --ui-port 4140` (an explicit port must be free). The dashboard always binds to `127.0.0.1`.
 
 ## Control the live feed
 
