@@ -66,6 +66,11 @@ dashboard port, set `KERA_UI_PORT`, pass `kera ui --port 4140`, or use
 4. Choose **Compare original & replay** to view the JSON payload diff. **Compare payloads** also
    accepts two capture IDs. Switch between **Side by side** and **Inline**.
 
+5. Choose **Ask your agent** for a ready prompt to paste into your coding agent. Tick **Flag this
+   request for my agent** to mark the capture: MCP `list_requests` lists flagged captures first
+   and reports `flagged: true`. Deleting a capture also deletes its flag. This release upgrades the
+   shared database, so update `kera-mcp` and `kera-terminal` together.
+
 **Clear traffic** asks for confirmation before deleting captures from the shared store. The UI
 stays on loopback even when you enable a tunnel for the proxy.
 

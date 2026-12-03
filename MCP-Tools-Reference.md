@@ -80,7 +80,8 @@ List recent capture summaries without loading bodies or full headers from SQLite
 
 ### Behavior
 
-- Results are ordered newest first (`timestamp DESC`, then insertion order).
+- Captures the user flagged in the dashboard come first (`flagged: true`); the rest are ordered
+  newest first (`timestamp DESC`, then insertion order). Agents can read flags but never set them.
 - `status: null` is the way to find proxy failures and interrupted exchanges that never received an
   upstream response.
 - `provider` values come from the built-in label registry: `stripe`, `github`, `shopify`, `svix`,
@@ -105,7 +106,8 @@ List recent capture summaries without loading bodies or full headers from SQLite
       "responseStatus": 500,
       "durationMs": 42,
       "replayedFromId": null,
-      "hasError": false
+      "hasError": false,
+      "flagged": false
     }
   ],
   "truncated": false
