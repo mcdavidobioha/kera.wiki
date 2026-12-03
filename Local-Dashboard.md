@@ -82,8 +82,8 @@ for a running `kera listen`, without restarting it. Turning it on asks first, be
 the link can then call every route of your app. While it is on, a warning bar under the header
 shows the URL with a **Turn off** button. A standalone `kera ui` can control the tunnel only when
 exactly one `kera listen` is running. The first-run screen has a **Turn on public URL** button too.
-`kera restart` still restarts with the original launch flags, so it does not keep a tunnel turned
-on from the dashboard.
+`kera restart` keeps the tunnel as it is running at that moment, so a public URL turned on or off
+from the dashboard survives a restart.
 
 **Clear traffic** asks for confirmation before deleting captures from the shared store. The UI
 stays on loopback even when you enable a tunnel for the proxy.
