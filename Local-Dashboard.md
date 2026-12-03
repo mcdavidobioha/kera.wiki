@@ -71,6 +71,12 @@ dashboard port, set `KERA_UI_PORT`, pass `kera ui --port 4140`, or use
    and reports `flagged: true`. Deleting a capture also deletes its flag. This release upgrades the
    shared database, so update `kera-mcp` and `kera-terminal` together.
 
+The **Session** panel (server icon) lists the Kera processes running on this data directory
+(proxy, MCP server, dashboards) with a **Stop** button each, the local proxy address, and how many
+requests are flagged for your agent. Stop asks first; stopping the MCP server removes your
+editor's Kera tools until it restarts the server, and stopping the process that serves the page
+ends the dashboard. It uses the same control channel as `kera stop`.
+
 **Clear traffic** asks for confirmation before deleting captures from the shared store. The UI
 stays on loopback even when you enable a tunnel for the proxy.
 
